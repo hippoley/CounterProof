@@ -60,10 +60,17 @@ def main():
         bad = copy.deepcopy(good)
         bad["observer"]["authority"] = authority
         assert evaluate(bad) == "INCONCLUSIVE", authority
-    for bad_age in (float("nan"), float("inf"), float("-inf")):
+    for field in ("age_ms", "max_age_ms"):
+        for invalid in (float("nan"), float("inf"), float("-inf"), True, -1, "200", None):
+            bad = copy.deepcopy(good)
+            bad["observation"][field] = invalid
+            assert evaluate(bad) == "INCONCLUSIVE", (field, invalid)
+    for invalid in (None, [], {}, 42, "", "   "):
         bad = copy.deepcopy(good)
-        bad["observation"]["age_ms"] = bad_age
-        assert evaluate(bad) == "INCONCLUSIVE", bad_age
+        bad["action"]["execution_ref"] = invalid
+        assert evaluate(bad) == "INCONCLUSIVE", invalid
+    for invalid in (None, [], "closed", 42, True):
+        assert evaluate(invalid) == "INCONCLUSIVE", invalid
     for bad_observation in ([], "closed", {"value": "closed"}):
         bad = copy.deepcopy(good)
         bad["observation"] = bad_observation
