@@ -34,7 +34,7 @@ observations:
     note: "Re-read on 2026-12-02: issue #554 is closed (not_planned), not an accepted predicate. The 2026-11-23 comment links probityai v0.38.0 agent-decision vectors. PR #597 remains open at the same pinned head; its discussion was updated on 2026-11-17. Independent verification and adoption remain unestablished."
 
   - id: ite63-openfab-604-dry-run
-    observed_at: "2026-11-09"
+    observed_at: "2026-12-02"
     refresh_after_days: 14
     sources:
       - url: https://github.com/in-toto/ITE/pull/63
@@ -59,4 +59,4 @@ observations:
         kind: repository_file
         path: docs/proposals/ai-generation-v01-findings.md
         blob_sha: ec735cf9990f5e78e18dc8651f43a09d39501c02
-    note: "Re-read on 2026-11-09. The ITE #63 head, #604 discussion, OpenFab predicate, and AI-generation manifest were checked again; the manifest is pinned at its current corpora/ path. Conclusions about which ITE #63 evidence facts are publicly established must be refreshed when this observation expires or when any pinned source materially changes."
+    note: "Re-read on 2026-12-02. The ITE #63 head, #604 discussion, OpenFab predicate, AI-generation manifest and findings blob were checked again and remain unchanged; the manifest is pinned at its current corpora/ path. Conclusions about which ITE #63 evidence facts are publicly established must be refreshed when this observation expires or when any pinned source materially changes."
