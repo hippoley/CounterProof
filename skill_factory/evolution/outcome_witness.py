@@ -66,7 +66,12 @@ def validate_outcome_witness(
         raise OutcomeWitnessError("validation time must include a timezone")
     current = current.astimezone(timezone.utc)
 
-    age_ms = max(0.0, (current - observed_at).total_seconds() * 1000)
+    age_ms = (current - observed_at).total_seconds() * 1000
+    if age_ms < 0 and payload["verdict"] != "INCONCLUSIVE":
+        raise OutcomeWitnessError(
+            "future observation cannot support VERIFIED or CONTRADICTED; "
+            "use INCONCLUSIVE or obtain a current observation"
+        )
     if age_ms > payload["max_age_ms"] and payload["verdict"] != "INCONCLUSIVE":
         raise OutcomeWitnessError(
             "stale observation cannot support VERIFIED or CONTRADICTED; "
