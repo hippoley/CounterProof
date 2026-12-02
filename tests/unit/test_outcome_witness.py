@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -88,3 +88,19 @@ def test_matching_action_reference_is_admitted():
         now=datetime(2026, 10, 8, 3, 30, 1, tzinfo=timezone.utc),
         expected_action_ref=payload["action_ref"],
     )
+
+
+@pytest.mark.parametrize("delta_ms", [-2001, -2000, 0, 1, 3600000])
+@pytest.mark.parametrize("verdict", ["VERIFIED", "CONTRADICTED", "INCONCLUSIVE"])
+def test_temporal_admission_boundary(delta_ms, verdict):
+    payload = _fixture()
+    now = datetime(2026, 10, 8, 3, 30, tzinfo=timezone.utc)
+    payload["observed_at"] = (now + timedelta(milliseconds=delta_ms)).isoformat()
+    payload["max_age_ms"] = 2000
+    payload["verdict"] = verdict
+    if verdict != "INCONCLUSIVE" and not -2000 <= delta_ms <= 0:
+        reason = "future observation" if delta_ms > 0 else "stale observation"
+        with pytest.raises(OutcomeWitnessError, match=reason):
+            validate_outcome_witness(payload, now=now)
+    else:
+        validate_outcome_witness(payload, now=now)
