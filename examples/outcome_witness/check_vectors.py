@@ -28,11 +28,11 @@ def evaluate(vector):
             or age < 0 or limit < 0 or age > limit):
         return "INCONCLUSIVE"
     intent = vector.get("intent") or {}
-    if not isinstance(intent, dict) or not isinstance(observation.get("value"), str):
+    if not isinstance(intent, dict) or not isinstance(observation.get("value"), str) or not observation["value"].strip():
         return "INCONCLUSIVE"
-    if not isinstance(intent.get("expected"), str) or not intent.get("expected"):
+    if not isinstance(intent.get("expected"), str) or not intent["expected"].strip():
         return "INCONCLUSIVE"
-    if not isinstance(intent.get("subject"), str) or not intent.get("subject"):
+    if not isinstance(intent.get("subject"), str) or not intent["subject"].strip():
         return "INCONCLUSIVE"
     if not isinstance(vector.get("action"), dict) or not isinstance(vector["action"].get("execution_ref"), str) or not vector["action"]["execution_ref"].strip():
         return "INCONCLUSIVE"
@@ -71,6 +71,15 @@ def main():
         assert evaluate(bad) == "INCONCLUSIVE", invalid
     for invalid in (None, [], "closed", 42, True):
         assert evaluate(invalid) == "INCONCLUSIVE", invalid
+    for field in ("subject", "expected"):
+        for blank in ("", " ", "\t\n"):
+            bad = copy.deepcopy(good)
+            bad["intent"][field] = blank
+            assert evaluate(bad) == "INCONCLUSIVE", (field, blank)
+    for blank in ("", " ", "\t\n"):
+        bad = copy.deepcopy(good)
+        bad["observation"]["value"] = blank
+        assert evaluate(bad) == "INCONCLUSIVE", blank
     for bad_observation in ([], "closed", {"value": "closed"}):
         bad = copy.deepcopy(good)
         bad["observation"] = bad_observation
