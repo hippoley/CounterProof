@@ -1,0 +1,259 @@
+{
+  "pins": {
+    "packet.json": "71995e94cf1e451955e5124f49d2cb1b84be5917",
+    "as-subject.json": "b5a85b6f634b49f0a4433627ae633a6b4e311fff",
+    "in-sessions.json": "bddb09daad268a1c895901d3f116ddcd1da26301",
+    "verify.mjs": "f3030d7295fb20039e484627ee7f4245280d50b5"
+  },
+  "scope": "public upstream fixtures + our local synthetic controls; unsigned APE outer; no production execution or external adoption",
+  "packet_sha256": "2c9d7f01ea070530b6bb25084d3e274a197c3e4d14508cb69281ab732145b23b",
+  "rows": {
+    "actual-packet-as-subject": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "UNRESOLVED",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "PASS_REFERENCE_AND_SUMMARY",
+      "summary_check": "PASS",
+      "signer_trust": "UNRESOLVED_NO_OUT_OF_BAND_TRUST",
+      "declared_process_result": "COMPLETED",
+      "visible_approval_decisions": 3,
+      "all_visible_decisions_allow": true,
+      "redacted_approval_requests": 3,
+      "redacted_tool_results": 3,
+      "reported_files_changed_count": 0,
+      "files_truncated": false,
+      "process_session_coverage": "ONE_PACKET_SUBJECT",
+      "boundary": "Signature under embedded key and digest-linked descriptive summary do not prove signer authorization, complete process, tool effect, or oracle sufficiency."
+    },
+    "actual-packet-in-session-list": {
+      "mode": "session-reference",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "UNRESOLVED",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "PASS_REFERENCE_AND_SUMMARY",
+      "summary_check": "PASS",
+      "signer_trust": "UNRESOLVED_NO_OUT_OF_BAND_TRUST",
+      "declared_process_result": "COMPLETED",
+      "visible_approval_decisions": 3,
+      "all_visible_decisions_allow": true,
+      "redacted_approval_requests": 3,
+      "redacted_tool_results": 3,
+      "reported_files_changed_count": 0,
+      "files_truncated": false,
+      "process_session_coverage": "ONE_PACKET_ONLY_OTHER_LOG_UNVERIFIED",
+      "boundary": "Signature under embedded key and digest-linked descriptive summary do not prove signer authorization, complete process, tool effect, or oracle sufficiency."
+    },
+    "wrong-reference-digest": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "admission": "FAIL",
+      "reason": "packet_reference_digest_mismatch"
+    },
+    "wrong-summary-signer": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_summary_mismatch:signerKeyId"
+    },
+    "wrong-summary-redaction": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_summary_mismatch:redactedEntries"
+    },
+    "wrong-summary-approvals": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_summary_mismatch:humanApprovalDecisions"
+    },
+    "wrong-summary-turn-diff": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_summary_mismatch:turnDiff.filesChanged"
+    },
+    "wrong-context-time": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_context_timestamp_mismatch"
+    },
+    "wrong-context-base": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "FAIL",
+      "reason": "packet_context_base_mismatch"
+    },
+    "bad-inner-signature-new-outer-digest": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "FAIL",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "admission": "FAIL",
+      "reason": "native_packet_rejected:signature"
+    },
+    "synthetic-policy-allowlist-control": {
+      "mode": "packet-subject",
+      "outer_process_authentication": "UNRESOLVED_UNSIGNED_OUTER",
+      "production_gate": "UNRESOLVED",
+      "exact_approval_binding": "UNRESOLVED",
+      "external_effect": "UNRESOLVED",
+      "packet_reference": "PASS",
+      "native_verifier": {
+        "valid": true,
+        "firstFailure": null,
+        "counts": {
+          "entries": 12,
+          "recomputed": 5,
+          "redacted": 7,
+          "stubs": 0
+        },
+        "timestamp": "none",
+        "keyId": "8caf09075df11abbbdea5cd1d120a5654d8d1ce2a32e2a6f018dde557c5014da"
+      },
+      "admission": "PASS_REFERENCE_AND_SUMMARY",
+      "summary_check": "PASS",
+      "signer_trust": "TRUSTED_BY_CALLER_POLICY",
+      "declared_process_result": "COMPLETED",
+      "visible_approval_decisions": 3,
+      "all_visible_decisions_allow": true,
+      "redacted_approval_requests": 3,
+      "redacted_tool_results": 3,
+      "reported_files_changed_count": 0,
+      "files_truncated": false,
+      "process_session_coverage": "ONE_PACKET_SUBJECT",
+      "boundary": "Signature under embedded key and digest-linked descriptive summary do not prove signer authorization, complete process, tool effect, or oracle sufficiency."
+    }
+  }
+}
