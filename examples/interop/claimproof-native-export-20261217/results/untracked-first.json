@@ -1,0 +1,26 @@
+{
+  "schema_version": "claimproof.basis/v0",
+  "producer": {
+    "name": "claimproof",
+    "component": "basis"
+  },
+  "claim": {
+    "id": "one",
+    "state": "HOLDS",
+    "text": "untracked measured",
+    "recorded": "2026-12-17T02:57:52Z"
+  },
+  "evidence": [
+    {
+      "ref": "untracked.txt",
+      "digest": "b640e840b19d3786",
+      "kind": "file"
+    }
+  ],
+  "candidate": {
+    "repository": "example/synthetic-candidate",
+    "identity": "74038f4305fd3819ab1c57793ee25fed96987355+dirty.cfc2fcd0ee779e82",
+    "identity_kind": "git-commit-dirty"
+  },
+  "measured_at": "2026-12-17T02:57:52Z"
+}

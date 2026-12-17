@@ -1,0 +1,26 @@
+{
+  "schema_version": "claimproof.basis/v0",
+  "producer": {
+    "name": "claimproof",
+    "component": "basis"
+  },
+  "claim": {
+    "id": "clean",
+    "state": "REOPENED",
+    "text": "tracked unchanged",
+    "recorded": "2026-12-17T02:57:52Z"
+  },
+  "evidence": [
+    {
+      "ref": "tracked.txt",
+      "digest": "f34848ca92665c34",
+      "kind": "file"
+    }
+  ],
+  "candidate": {
+    "repository": "example/synthetic-candidate",
+    "identity": "74038f4305fd3819ab1c57793ee25fed96987355",
+    "identity_kind": "git-commit"
+  },
+  "measured_at": "2026-12-17T02:57:52Z"
+}

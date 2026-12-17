@@ -1,0 +1,56 @@
+{
+  "pins": {
+    "basis.py": "517215f265f340bd61d1e986908d7b6f1f60a027",
+    "loader.py": "aa61824170ce18c7ca4fcfb34ec9791e30d40b4f",
+    "schema.json": "698afdd301787416f4f4609f20ec73b974528f4d"
+  },
+  "rows": [
+    {
+      "case": "clean",
+      "identity": "74038f4305fd3819ab1c57793ee25fed96987355",
+      "kind": "git-commit",
+      "state": "HOLDS",
+      "schema_valid": true,
+      "admission": "BOUND_INPUT"
+    },
+    {
+      "case": "prior-candidate-reopened",
+      "identity": "74038f4305fd3819ab1c57793ee25fed96987355",
+      "kind": "git-commit",
+      "state": "REOPENED",
+      "schema_valid": true,
+      "admission": "BOUND_INPUT"
+    },
+    {
+      "case": "unknown",
+      "identity": "74038f4305fd3819ab1c57793ee25fed96987355+dirty.cfc2fcd0ee779e82",
+      "kind": "git-commit-dirty",
+      "state": "UNKNOWN",
+      "schema_valid": true,
+      "admission": "BOUND_INPUT"
+    },
+    {
+      "case": "untracked-first",
+      "identity": "74038f4305fd3819ab1c57793ee25fed96987355+dirty.cfc2fcd0ee779e82",
+      "kind": "git-commit-dirty",
+      "state": "HOLDS",
+      "schema_valid": true,
+      "admission": "BOUND_INPUT"
+    },
+    {
+      "case": "untracked-second",
+      "identity": "74038f4305fd3819ab1c57793ee25fed96987355+dirty.cfc2fcd0ee779e82",
+      "kind": "git-commit-dirty",
+      "state": "HOLDS",
+      "schema_valid": true,
+      "admission": "BOUND_INPUT"
+    }
+  ],
+  "finding": {
+    "same_candidate": true,
+    "different_evidence": true,
+    "tracked_diff_unchanged": true,
+    "interpretation": "Same candidate identity can name two different untracked file contents; consumer correctly preserves opaque producer identity, cannot repair producer binding.",
+    "untracked_only_collision": true
+  }
+}
