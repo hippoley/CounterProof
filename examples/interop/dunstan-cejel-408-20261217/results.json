@@ -1,0 +1,356 @@
+{
+  "method": "offline native record verification + bounded static probe; no upstream modification",
+  "pins": {
+    "scope-record.json": "651d91d8850e9ab1a7923cc9c31a2e4dc71a97db",
+    "closes-record.json": "80d5d454682dec4c26467c1cac773ac7c1dd27ee",
+    "base.yml": "36147e3bb1c1f2f34c4ac6893ab4bd491b62426c",
+    "head.yml": "e0882246add0c50d0b39f1507f611f5764d7972b",
+    "validator.mjs": "51aea9c98a3ffff3b952148545a37fa08dac6236",
+    "claim_matrix.py": "0ab45b0ea03d716e598c36a854336786064e7c78"
+  },
+  "checker_sha256": "971a83479e2772d72ed834d28fb4dddc3b922e6895ad3f044446f5555e694e9a",
+  "native_records": [
+    {
+      "file": "scope-record.json",
+      "git_blob": "651d91d8850e9ab1a7923cc9c31a2e4dc71a97db",
+      "verdict": "pass",
+      "claims": [
+        {
+          "id": "head:/headCommit",
+          "check": "head",
+          "field": "/headCommit",
+          "declared": "35d6201d00cf926f9af10df61bfec05b6624ee12",
+          "observed": "35d6201d00cf926f9af10df61bfec05b6624ee12",
+          "verdict": "pass"
+        },
+        {
+          "id": "scope:/filesChanged/0",
+          "check": "scope",
+          "field": "/filesChanged/0",
+          "declared": ".github/workflows/verify-published-windows-binary.yml",
+          "observed": ".github/workflows/verify-published-windows-binary.yml",
+          "verdict": "pass"
+        },
+        {
+          "id": "scope:/filesChanged/1",
+          "check": "scope",
+          "field": "/filesChanged/1",
+          "declared": "scripts/validate-distribution-metadata.mjs",
+          "observed": "scripts/validate-distribution-metadata.mjs",
+          "verdict": "pass"
+        },
+        {
+          "id": "time:/mergedAt",
+          "check": "time",
+          "field": "/mergedAt",
+          "declared": "2026-10-04T13:30:48Z",
+          "observed": "2026-10-04T13:30:48Z",
+          "verdict": "pass"
+        }
+      ],
+      "assurance": {
+        "status": "unsigned",
+        "issuer": "self-generated"
+      },
+      "verify_exit": 0,
+      "verify_stdout": "verified: /workspace/scratch/2b401814e86e/partner-lab/scratch/dunstan/scope-record.json: claims, verdict and digests recompute byte for byte (verdict pass, 4 claims)",
+      "verify_stderr": ""
+    },
+    {
+      "file": "closes-record.json",
+      "git_blob": "80d5d454682dec4c26467c1cac773ac7c1dd27ee",
+      "verdict": "pass",
+      "claims": [
+        {
+          "id": "head:/headCommit",
+          "check": "head",
+          "field": "/headCommit",
+          "declared": "35d6201d00cf926f9af10df61bfec05b6624ee12",
+          "observed": "35d6201d00cf926f9af10df61bfec05b6624ee12",
+          "verdict": "pass"
+        },
+        {
+          "id": "scope:/filesChanged/0",
+          "check": "scope",
+          "field": "/filesChanged/0",
+          "declared": ".github/workflows/verify-published-windows-binary.yml",
+          "observed": ".github/workflows/verify-published-windows-binary.yml",
+          "verdict": "pass"
+        },
+        {
+          "id": "scope:/filesChanged/1",
+          "check": "scope",
+          "field": "/filesChanged/1",
+          "declared": "scripts/validate-distribution-metadata.mjs",
+          "observed": "scripts/validate-distribution-metadata.mjs",
+          "verdict": "pass"
+        },
+        {
+          "id": "reference:/references/0",
+          "check": "reference",
+          "field": "/references/0",
+          "declared": {
+            "issue": "#407",
+            "relation": "closes"
+          },
+          "observed": {
+            "closing": [
+              "BargLabs/cejel#407"
+            ]
+          },
+          "verdict": "pass"
+        }
+      ],
+      "assurance": {
+        "status": "unsigned",
+        "issuer": "self-generated"
+      },
+      "verify_exit": 0,
+      "verify_stdout": "verified: /workspace/scratch/2b401814e86e/partner-lab/scratch/dunstan/closes-record.json: claims, verdict and digests recompute byte for byte (verdict pass, 4 claims)",
+      "verify_stderr": ""
+    }
+  ],
+  "tests": {
+    "base": {
+      "extracted_helper": "FAIL",
+      "structured_yaml_oracle": {
+        "sites": [
+          {
+            "job": "windows",
+            "step": 2,
+            "name": "Download published release asset and checksums",
+            "inline_count": 1,
+            "step_env_binding": false
+          },
+          {
+            "job": "linux-aarch64",
+            "step": 3,
+            "name": "Download published release asset and checksums",
+            "inline_count": 1,
+            "step_env_binding": false
+          },
+          {
+            "job": "npm",
+            "step": 3,
+            "name": "Resolve release package version",
+            "inline_count": 1,
+            "step_env_binding": false
+          }
+        ],
+        "inline_count": 3
+      },
+      "synthetic": false
+    },
+    "head": {
+      "extracted_helper": "PASS",
+      "structured_yaml_oracle": {
+        "sites": [
+          {
+            "job": "windows",
+            "step": 2,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "linux-aarch64",
+            "step": 3,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "npm",
+            "step": 3,
+            "name": "Resolve release package version",
+            "inline_count": 0,
+            "step_env_binding": true
+          }
+        ],
+        "inline_count": 0
+      },
+      "synthetic": false
+    },
+    "synthetic-inline-site-1": {
+      "extracted_helper": "FAIL",
+      "structured_yaml_oracle": {
+        "sites": [
+          {
+            "job": "windows",
+            "step": 2,
+            "name": "Download published release asset and checksums",
+            "inline_count": 1,
+            "step_env_binding": true
+          },
+          {
+            "job": "linux-aarch64",
+            "step": 3,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "npm",
+            "step": 3,
+            "name": "Resolve release package version",
+            "inline_count": 0,
+            "step_env_binding": true
+          }
+        ],
+        "inline_count": 1
+      },
+      "synthetic": true
+    },
+    "synthetic-inline-site-2": {
+      "extracted_helper": "FAIL",
+      "structured_yaml_oracle": {
+        "sites": [
+          {
+            "job": "windows",
+            "step": 2,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "linux-aarch64",
+            "step": 3,
+            "name": "Download published release asset and checksums",
+            "inline_count": 1,
+            "step_env_binding": true
+          },
+          {
+            "job": "npm",
+            "step": 3,
+            "name": "Resolve release package version",
+            "inline_count": 0,
+            "step_env_binding": true
+          }
+        ],
+        "inline_count": 1
+      },
+      "synthetic": true
+    },
+    "synthetic-inline-site-3": {
+      "extracted_helper": "FAIL",
+      "structured_yaml_oracle": {
+        "sites": [
+          {
+            "job": "windows",
+            "step": 2,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "linux-aarch64",
+            "step": 3,
+            "name": "Download published release asset and checksums",
+            "inline_count": 0,
+            "step_env_binding": true
+          },
+          {
+            "job": "npm",
+            "step": 3,
+            "name": "Resolve release package version",
+            "inline_count": 1,
+            "step_env_binding": true
+          }
+        ],
+        "inline_count": 1
+      },
+      "synthetic": true
+    }
+  },
+  "counterproof": {
+    "schema_version": 1,
+    "title": "Dunstan declaration vs CounterProof claim: cejel#408",
+    "source_pr": "https://github.com/BargLabs/cejel/pull/408",
+    "base_sha": "94ebeb1707c504c071af3b7381dd0caa3bbdf3ee",
+    "head_sha": "35d6201d00cf926f9af10df61bfec05b6624ee12",
+    "runner_url": null,
+    "evidence_digest": null,
+    "claims": [
+      {
+        "id": "declaration-alone",
+        "claim": "The full published workflow validator passes at HEAD and rejects each regression",
+        "source_url": "https://github.com/BargLabs/cejel/pull/408",
+        "tests": [],
+        "base_result": null,
+        "head_result": null,
+        "submitted_test_evidence": "UNPROVEN",
+        "evidence_scope": "BEHAVIOR",
+        "required_scope": "BEHAVIOR",
+        "oracle_alignment": "UNVERIFIED",
+        "oracle_applicability": "APPLICABLE",
+        "oracle_precondition": null,
+        "oracle_probe": null,
+        "oracle_source_url": null,
+        "receipt_file": null,
+        "receipt_expected_verdicts": [],
+        "receipt_expected_case": null,
+        "receipt_observed_verdict": null,
+        "receipt_case": null,
+        "assertion_excerpt": null,
+        "note": "Native declaration PASS does not carry the asserted test evidence; full validator was not executed.",
+        "scope_sufficient": true,
+        "overall_claim": "UNPROVEN"
+      },
+      {
+        "id": "narrow-static-delta",
+        "claim": "The three named shell-step sites remove direct release_tag interpolation and the extracted validator helper rejects each reintroduction",
+        "source_url": "https://github.com/BargLabs/cejel/pull/408",
+        "tests": [
+          "pinned extracted requireReleaseTagViaEnv helper (not full validator)"
+        ],
+        "base_result": "FAIL (3 inline sites)",
+        "head_result": "PASS (0 inline sites)",
+        "submitted_test_evidence": "WITNESSED",
+        "evidence_scope": "IMPLEMENTATION",
+        "required_scope": "IMPLEMENTATION",
+        "oracle_alignment": "ALIGNED",
+        "oracle_applicability": "APPLICABLE",
+        "oracle_precondition": null,
+        "oracle_probe": "Independent structured YAML walk of run strings + exact HEAD step env binding; 3 one-site negative controls",
+        "oracle_source_url": "https://github.com/BargLabs/cejel/issues/407",
+        "receipt_file": null,
+        "receipt_expected_verdicts": [],
+        "receipt_expected_case": null,
+        "receipt_observed_verdict": null,
+        "receipt_case": null,
+        "assertion_excerpt": null,
+        "note": null,
+        "scope_sufficient": true,
+        "overall_claim": "PROVEN"
+      },
+      {
+        "id": "runtime-safety",
+        "claim": "Published release workflow is safe in actual Windows/Linux/npm runtime execution",
+        "source_url": "https://github.com/BargLabs/cejel/pull/408",
+        "tests": [
+          "pinned extracted requireReleaseTagViaEnv helper (not full validator)"
+        ],
+        "base_result": "FAIL",
+        "head_result": "PASS",
+        "submitted_test_evidence": "WITNESSED",
+        "evidence_scope": "IMPLEMENTATION",
+        "required_scope": "SAFETY",
+        "oracle_alignment": "UNVERIFIED",
+        "oracle_applicability": "APPLICABLE",
+        "oracle_precondition": null,
+        "oracle_probe": null,
+        "oracle_source_url": null,
+        "receipt_file": null,
+        "receipt_expected_verdicts": [],
+        "receipt_expected_case": null,
+        "receipt_observed_verdict": null,
+        "receipt_case": null,
+        "assertion_excerpt": null,
+        "note": "No actual runner, shell execution or release artifacts verified.",
+        "scope_sufficient": false,
+        "overall_claim": "WITNESSED (scope insufficient)"
+      }
+    ]
+  },
+  "limit": "Unsigned native records; no fresh Dunstan rerun, full validator execution, or runtime safety claim. Synthetic mutations are not the real PR."
+}
